@@ -35,7 +35,7 @@ Khóa này hướng dẫn dùng [GitNexus](https://github.com/abhigyanpatwari/Gi
 | [05. Lỗi thường gặp](05-loi-thuong-gap.md) | Index cũ, kết quả thiếu, khóa database, cách xử lý | 45 phút |
 | [Cheatsheet](cheatsheet.md) | Lệnh và tool dùng nhiều nhất trên một trang | Tra cứu |
 | [Bài tập](bai-tap.md) | 7 bài thực hành từ index tới review PR và một FR theo BMAD | 5–7 giờ |
-| [Slide trình bày (PDF)](slides/ung-dung-gitnexus.pdf) | 9 slide giới thiệu bốn tính năng thông dụng, vòng làm việc hằng ngày và một FR với BMAD | 10 phút trình bày |
+| [Slide trình bày (PDF)](slides/ung-dung-gitnexus.pdf) | 15 slide: lợi ích, bốn tool thông dụng, cài đặt, sáu luồng sử dụng thường quy, vòng làm việc hằng ngày, một FR với BMAD | 20 phút trình bày |
 
 ## 3. Nguồn
 
