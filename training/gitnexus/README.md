@@ -35,6 +35,7 @@ Khóa này hướng dẫn dùng [GitNexus](https://github.com/abhigyanpatwari/Gi
 | [05. Lỗi thường gặp](05-loi-thuong-gap.md) | Index cũ, kết quả thiếu, khóa database, cách xử lý | 45 phút |
 | [Cheatsheet](cheatsheet.md) | Lệnh và tool dùng nhiều nhất trên một trang | Tra cứu |
 | [Bài tập](bai-tap.md) | 6 bài thực hành từ index tới review PR | 4–6 giờ |
+| [Slide trình bày (PDF)](slides/ung-dung-gitnexus.pdf) | 13 slide tóm tắt ứng dụng GitNexus và cách tích hợp vào workflow | 20 phút trình bày |
 
 ## 3. Nguồn
 

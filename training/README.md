@@ -1,6 +1,6 @@
 # Training
 
-Thư mục này chứa các khóa tự học chuyên sâu cho từng công cụ trong [toolkit](../toolkit/). Mỗi khóa là một thư mục con gồm bài học đánh số, cheatsheet và bài tập thực hành. Bài học viết theo phiên bản công cụ đã dùng thực tế, ghi rõ ở đầu mỗi khóa.
+Thư mục này chứa các khóa tự học chuyên sâu cho từng công cụ trong [toolkit](../toolkit/). Mỗi khóa là một thư mục con gồm bài học đánh số, cheatsheet, bài tập thực hành và slide trình bày trong thư mục `slides/` nếu có. Bài học viết theo phiên bản công cụ đã dùng thực tế, ghi rõ ở đầu mỗi khóa.
 
 | Khóa | Công cụ | Nhóm kỹ năng liên quan | Trạng thái |
 | --- | --- | --- | --- |
