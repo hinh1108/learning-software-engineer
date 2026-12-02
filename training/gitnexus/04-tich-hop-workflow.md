@@ -202,9 +202,56 @@ Chỉ chạy một `analyze` tại một thời điểm, và không sửa file t
 | 6. Bảo mật | Index với `--pdg`, dùng `explain` tìm luồng taint, `pdg_query` kiểm tra điều kiện bảo vệ |
 | 7. AI engineering | Dùng chính GitNexus làm ví dụ về MCP server và công cụ cho agent |
 
+## 12. Áp dụng cho một FR theo quy trình BMAD
+
+Mục này ghép GitNexus vào vòng đời một yêu cầu chức năng (FR) theo BMAD Method bản 6.8, gồm bốn phase Analysis, Planning, Solutioning, Implementation có quality gate giữa các phase. Đây là đề xuất tích hợp: BMAD chưa có bước GitNexus sẵn. Với dự án đã có code, GitNexus giúp cả lúc lập kế hoạch chứ không chỉ lúc viết code.
+
+### 12.1 GitNexus ở từng bước
+
+Tên workflow viết tắt phần sau tiền tố `/bmad-bmm-`, ví dụ `create-story` là `/bmad-bmm-create-story`.
+
+| Bước | Phase, agent | Workflow BMAD | GitNexus làm gì | Tool |
+| --- | --- | --- | --- | --- |
+| 1. Viết FR trong PRD | Planning, PM | `create-prd`, `edit-prd` | Kiểm tra chức năng đã có trong code chưa, tránh viết FR trùng hoặc mâu thuẫn với hành vi hiện tại | `query`, `route_map` |
+| 2. Ánh xạ FR vào component | Solutioning, Architect | `create-architecture` | Xem module và luồng thực tế, đánh giá rủi ro tại điểm tích hợp | resource `clusters`, `processes`; `impact` |
+| 3. Chia epic và story | Solutioning, PM | `create-epics-and-stories` | Cắt story theo phạm vi ảnh hưởng để vừa một sprint | `impact`, `context` |
+| 4. Kiểm tra sẵn sàng | Solutioning, Architect | `check-implementation-readiness` | Xác nhận component trong `architecture.md` có thật trong code, hoặc ghi rõ là component mới | `context`, `query` |
+| 5. Tạo story spec | Implementation, SM | `create-story` | Ghi mục "GitNexus context" vào story file (mục 12.2) | `context`, `impact` |
+| 6. Code | Implementation, Dev | `dev-story` | `impact` trước mỗi lần sửa symbol; `detect_changes` staged trước commit | `impact`, `detect_changes`, `rename` |
+| 7. Review | Implementation, Dev (LLM khác) | `code-review` | So diff với merge-base; đối chiếu với danh sách d=1 trong spec | `detect_changes` compare, `impact` |
+| 8. Test | TEA | `testarch-test-design`, `testarch-automate` | Chọn test liên quan, bổ sung test cho d=2, d=3 | `impact --include-tests` |
+| 9. Điều chỉnh | PM, SM | `correct-course` | FR thay đổi thì chạy `impact` lại để ước lượng phạm vi trước khi sửa PRD | `impact` |
+
+### 12.2 Mục "GitNexus context" trong story spec
+
+Scrum Master thêm mục này khi chạy `create-story`. Dev, reviewer và TEA dùng chung một bản đồ code, không ai phải tìm lại. Ghi kèm commit đã index để biết bản đồ tương ứng với code ở thời điểm nào.
+
+```markdown
+## GitNexus context
+
+- FR: FR-12 · repo: app · index tại commit <sha>
+- Entry point: POST /api/orders, sau đó createOrder (src/orders/service.ts)
+- Process: checkout-flow
+- impact createOrder (upstream): MEDIUM
+  - d=1: OrderController, RetryJob
+  - d=2: OrderSummaryView
+- Test liên quan: orders.service.spec.ts, checkout.e2e.ts
+- Ghi chú: RetryJob gọi qua thread pool, graph có thể thiếu caller; đã grep xác nhận
+```
+
+Tên FR, file và hàm trong ví dụ chỉ để minh họa.
+
+### 12.3 Cách gắn vào dự án dùng BMAD
+
+1. Thêm khối quy tắc GitNexus (mục 2) vào `CLAUDE.md` của dự án, cạnh phần quy tắc tuân thủ quy trình BMAD.
+2. Thêm vào checklist của workflow `create-story` một bước: chạy `context` và `impact` cho các symbol mà story chạm tới, ghi kết quả vào mục "GitNexus context".
+3. Thêm vào checklist của `code-review` một bước: chạy `detect_changes` compare với merge-base và đối chiếu với danh sách d=1 trong spec.
+4. Chạy `gitnexus analyze --index-only` sau mỗi story được merge, để story tiếp theo dùng index mới.
+
 ## Tự kiểm tra
 
 - [ ] Repo thực hành có khối quy tắc GitNexus trong `CLAUDE.md` hoặc `AGENTS.md`.
 - [ ] Làm được vòng ở Hình 1 cho một thay đổi thật.
 - [ ] Review được một PR bằng worktree và index riêng, rồi dọn sạch.
 - [ ] Giải thích được vì sao hook PostToolUse không tự chạy `analyze`.
+- [ ] Viết được mục "GitNexus context" cho một story spec theo BMAD.

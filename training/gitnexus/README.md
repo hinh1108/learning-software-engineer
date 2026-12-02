@@ -31,11 +31,11 @@ Khóa này hướng dẫn dùng [GitNexus](https://github.com/abhigyanpatwari/Gi
 | [01. Tổng quan](01-tong-quan.md) | GitNexus là gì, cách xây graph, schema node và cạnh | 30 phút |
 | [02. Cài đặt và index](02-cai-dat-va-index.md) | Cài CLI, kết nối MCP, `analyze`, `status`, `.gitnexusignore` | 1 giờ |
 | [03. Truy vấn graph](03-truy-van-graph.md) | 17 MCP tool, lệnh CLI tương ứng, Cypher | 2 giờ |
-| [04. Tích hợp vào workflow](04-tich-hop-workflow.md) | Vòng làm việc hằng ngày, review PR, debug, refactor, hook, CI | 2 giờ |
+| [04. Tích hợp vào workflow](04-tich-hop-workflow.md) | Vòng làm việc hằng ngày, review PR, debug, refactor, hook, CI, quy trình một FR với BMAD | 2,5 giờ |
 | [05. Lỗi thường gặp](05-loi-thuong-gap.md) | Index cũ, kết quả thiếu, khóa database, cách xử lý | 45 phút |
 | [Cheatsheet](cheatsheet.md) | Lệnh và tool dùng nhiều nhất trên một trang | Tra cứu |
-| [Bài tập](bai-tap.md) | 6 bài thực hành từ index tới review PR | 4–6 giờ |
-| [Slide trình bày (PDF)](slides/ung-dung-gitnexus.pdf) | 13 slide tóm tắt ứng dụng GitNexus và cách tích hợp vào workflow | 20 phút trình bày |
+| [Bài tập](bai-tap.md) | 7 bài thực hành từ index tới review PR và một FR theo BMAD | 5–7 giờ |
+| [Slide trình bày (PDF)](slides/ung-dung-gitnexus.pdf) | 15 slide tóm tắt ứng dụng GitNexus, tích hợp workflow và quy trình một FR với BMAD | 25 phút trình bày |
 
 ## 3. Nguồn
 

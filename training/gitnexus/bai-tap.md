@@ -1,6 +1,6 @@
 # Bài tập GitNexus
 
-Sáu bài tập đi từ index repo đầu tiên tới review pull request và tích hợp vào workflow. Làm trên một repo mã nguồn mở cỡ vừa (vài trăm file) bằng ngôn ngữ chính đã chọn, hoặc trên project của nhóm kỹ năng 2–3 trong roadmap. Kết quả mỗi bài ghi vào `notes/bai-tap-NN.md` trong thư mục này.
+Bảy bài tập đi từ index repo đầu tiên tới review pull request, tích hợp vào workflow và áp dụng cho một FR theo BMAD. Làm trên một repo mã nguồn mở cỡ vừa (vài trăm file) bằng ngôn ngữ chính đã chọn, hoặc trên project của nhóm kỹ năng 2–3 trong roadmap. Kết quả mỗi bài ghi vào `notes/bai-tap-NN.md` trong thư mục này.
 
 ## Bài 1. Index repo đầu tiên
 
@@ -74,3 +74,15 @@ Mục tiêu: G6.
 5. Tùy chọn: dựng workflow GitHub Actions ở bài 04, mục 9 và ghi lại kết quả chạy.
 
 Đạt khi: commit có ghi chép đầy đủ các bước `impact` và `detect_changes`.
+
+## Bài 7. Một FR theo quy trình BMAD
+
+Mục tiêu: G4, G6.
+
+1. Trên repo thực hành đã cài BMAD, chọn một FR nhỏ trong PRD hoặc tự viết một FR mới.
+2. Trước khi viết FR, dùng `query` kiểm tra chức năng đã có trong code chưa.
+3. Khi chạy `create-story`, thêm mục "GitNexus context" theo bài 04, mục 12.2.
+4. Khi chạy `dev-story`, ghi lại các lời gọi `impact` và `detect_changes`.
+5. Khi chạy `code-review`, đối chiếu diff với danh sách d=1 trong spec và ghi kết quả.
+
+Đạt khi: story file có mục "GitNexus context"; bản review chỉ ra được mọi symbol d=1 đã được xử lý hoặc có lý do không cần sửa.
